@@ -124,7 +124,7 @@ public class Action extends BaseClass implements ActionInterface {
 	/**
 	 * Type text at location
 	 * 
-	 * @param locatorName
+	 *
 	 * @param text
 	 * @return - true/false
 	 */
@@ -174,12 +174,10 @@ public class Action extends BaseClass implements ActionInterface {
 	/**
 	 * select value from DropDown by using selectByIndex
 	 * 
-	 * @param locator     : Action to be performed on element (Get it from Object
-	 *                    repository)
+
 	 * 
 	 * @param index       : Index of value wish to select from dropdown list.
-	 * 
-	 * @param locatorName : Meaningful name to the element (Ex:Year Dropdown, items
+
 	 *                    Listbox etc..)
 	 * 
 	 */
@@ -205,13 +203,11 @@ public class Action extends BaseClass implements ActionInterface {
 	/**
 	 * select value from DD by using value
 	 * 
-	 * @param locator     : Action to be performed on element (Get it from Object
-	 *                    repository)
+
 	 * 
 	 * @param value       : Value wish to select from dropdown list.
 	 * 
-	 * @param locatorName : Meaningful name to the element (Ex:Year Dropdown, items
-	 *                    Listbox etc..)
+
 	 */
 
 	@Override
@@ -237,13 +233,11 @@ public class Action extends BaseClass implements ActionInterface {
 	/**
 	 * select value from DropDown by using selectByVisibleText
 	 * 
-	 * @param locator     : Action to be performed on element (Get it from Object
-	 *                    repository)
+
 	 * 
 	 * @param visibletext : VisibleText wish to select from dropdown list.
 	 * 
-	 * @param locatorName : Meaningful name to the element (Ex:Year Dropdown, items
-	 *                    Listbox etc..)
+
 	 */
 
 	@Override
@@ -321,7 +315,7 @@ public class Action extends BaseClass implements ActionInterface {
 	public boolean switchToFrameByIndex(WebDriver driver,int index) {
 		boolean flag = false;
 		try {
-			new WebDriverWait(driver, 15).until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//iframe")));
+//			new WebDriverWait(driver, 15).until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//iframe")));
 			driver.switchTo().frame(index);
 			flag = true;
 			return true;
@@ -739,30 +733,32 @@ public class Action extends BaseClass implements ActionInterface {
 	
 	@Override
 	public void fluentWait(WebDriver driver,WebElement element, int timeOut) {
-	    Wait<WebDriver> wait = null;
-	    try {
-	        wait = new FluentWait<WebDriver>((WebDriver) driver)
-	        		.withTimeout(Duration.ofSeconds(20))
-	        	    .pollingEvery(Duration.ofSeconds(2))
-	        	    .ignoring(Exception.class);
-	        wait.until(ExpectedConditions.visibilityOf(element));
-	        element.click();
-	    }catch(Exception e) {
-	    }
-	}
-	@Override
-	public void implicitWait(WebDriver driver, int timeOut) {
-		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
-	}
-	@Override
-	public void explicitWait(WebDriver driver, WebElement element, int timeOut ) {
-		WebDriverWait wait = new WebDriverWait(driver,timeOut);
-		wait.until(ExpectedConditions.visibilityOf(element));
-	}
-	@Override
-	public void pageLoadTimeOut(WebDriver driver, int timeOut) {
-		driver.manage().timeouts().pageLoadTimeout(timeOut, TimeUnit.SECONDS);
-	}
+        Wait<WebDriver> wait = null;
+        try {
+            wait = new FluentWait<WebDriver>((WebDriver) driver)
+                    .withTimeout(Duration.ofSeconds(20))
+                    .pollingEvery(Duration.ofSeconds(2))
+                    .ignoring(Exception.class);
+            wait.until(ExpectedConditions.visibilityOf(element));
+            element.click();
+        }catch(Exception e) {
+        }
+    }
+    @Override
+    public void implicitWait(WebDriver driver, int timeOut) {
+        // updated to use Duration
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(timeOut));
+    }
+    @Override
+    public void explicitWait(WebDriver driver, WebElement element, int timeOut ) {
+        // updated WebDriverWait to use Duration-based constructor
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeOut));
+        wait.until(ExpectedConditions.visibilityOf(element));
+    }
+    @Override
+    public void pageLoadTimeOut(WebDriver driver, int timeOut) {
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(timeOut));
+    }
 	@Override
 	public String screenShot(WebDriver driver, String filename) {
 		String dateName = new SimpleDateFormat("yyyyMMddhhmmss").format(new Date());

@@ -23,6 +23,7 @@ import com.mystore.actiondriver.Action;
 import com.mystore.utility.ExtentManager;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
+import java.time.Duration;
 /**
  * @author Hitendra: BaseClass is used to load the config file and Initialize 
  * WebDriver
@@ -61,14 +62,14 @@ public class BaseClass {
 	public void launchApp(String browserName) {
 		// String browserName = prop.getProperty("browser");
 		if (browserName.equalsIgnoreCase("Chrome")) {
-			WebDriverManager.chromedriver().setup();
+//			WebDriverManager.chromedriver().browserVersion("latest").setup();
 			// Set Browser to ThreadLocalMap
 			driver.set(new ChromeDriver());
 		} else if (browserName.equalsIgnoreCase("FireFox")) {
-			WebDriverManager.firefoxdriver().setup();
+			WebDriverManager.firefoxdriver().browserVersion("latest").setup();
 			driver.set(new FirefoxDriver());
 		} else if (browserName.equalsIgnoreCase("IE")) {
-			WebDriverManager.iedriver().setup();
+			WebDriverManager.iedriver().browserVersion("latest").setup();
 			driver.set(new InternetExplorerDriver());
 		}
 		//Maximize the screen
@@ -76,11 +77,9 @@ public class BaseClass {
 		//Delete all the cookies
 		getDriver().manage().deleteAllCookies();
 		//Implicit TimeOuts
-		getDriver().manage().timeouts().implicitlyWait
-		(Integer.parseInt(prop.getProperty("implicitWait")),TimeUnit.SECONDS);
+		getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(Integer.parseInt(prop.getProperty("implicitWait"))));
 		//PageLoad TimeOuts
-		getDriver().manage().timeouts().pageLoadTimeout
-		(Integer.parseInt(prop.getProperty("pageLoadTimeOut")),TimeUnit.SECONDS);
+		getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(Integer.parseInt(prop.getProperty("pageLoadTimeOut"))));
 		//Launching the URL
 		getDriver().get(prop.getProperty("url"));
 	}
